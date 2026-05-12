@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bungee Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT: GRAPH -->
+  <div class="left">
+    <div class="hud">
+      Time: <span id="time">0.00</span> s
+    </div>
+
+    <canvas id="canvas" width="500" height="650"></canvas>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <!-- TWO COLUMN CONTROLS -->
+    <div class="controls-grid">
+
+      <!-- COLUMN 1 -->
+      <div class="col">
+        <h3>System</h3>
+
+        <label>Mass
+          <input id="mass" type="number" value="70">
+        </label>
+
+        <label>Height
+          <input id="height" type="number" value="62.18">
+        </label>
+
+        <label>Jumper Height
+          <input id="jumperHeight" type="number" value="1.8">
+        </label>
+
+        <label>Gravity (a)
+          <input id="a" type="number" value="-9.81">
+        </label>
+
+        <label>Air C
+          <input id="C" type="number" value="1">
+        </label>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="col">
+        <h3>Rope</h3>
+
+        <label>E
+          <input id="E" type="number" value="700000">
+        </label>
+
+        <label>A
+          <input id="A" type="number" value="0.01">
+        </label>
+
+        <label>L
+          <input id="L" type="number" value="38">
+        </label>
+
+        <div class="btn-row">
+          <button id="play">Play</button>
+          <button id="pause">Pause</button>
+          <button id="reset">Reset</button>
+        </div>
+
+        <div class="safety-box">
+          <h4>Safety</h4>
+          <p>G: <span id="maxG">-</span></p>
+          <p>Min X: <span id="lowestPoint">-</span></p>
+          <p>Strain: <span id="strain">-</span></p>
+          <p>Status: <span id="safeStatus">-</span></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+      <h3>Data (t&lt;20)</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>t</th>
+            <th>x</th>
+            <th>v</th>
+            <th>a</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
